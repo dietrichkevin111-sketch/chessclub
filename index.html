@@ -6,225 +6,708 @@
     <title>Schachclub Lyss Seeland</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { display: flex; min-height: 100vh; background-color: #ffffff; color: #111827; overflow-x: hidden; }
-        /* Sidebar angepasst für Flexbox, um Logo nach unten zu drücken */
-        .sidebar { width: 260px; position: fixed; left: 0; top: 0; bottom: 0; background-color: #1e3a8a; color: white; z-index: 50; padding: 2rem; display: flex; flex-direction: column; }
-        .main-wrapper { margin-left: 260px; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
-        .top-nav { position: sticky; top: 0; background: rgba(243, 244, 246, 0.8); backdrop-filter: blur(12px); height: 70px; z-index: 40; width: 100%; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; padding: 0 2rem; }
+        body { display: flex; flex-direction: column; min-height: 100vh; background-color: #ffffff; color: #111827; overflow-x: hidden; }
+        
+        /* Top-Navigation 2D */
+        .top-header { position: sticky; top: 0; background-color: #1e3a8a; color: white; z-index: 50; width: 100%; border-bottom: 1px solid #172554; }
+        .sub-nav { position: sticky; top: 64px; background: rgba(243, 244, 246, 0.92); backdrop-filter: blur(12px); height: 44px; z-index: 40; width: 100%; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; }
+        
+        /* Indikatoren im Menü */
+        .nav-link { cursor: pointer; transition: all 0.2s ease; padding: 1.15rem 1rem; display: flex; align-items: center; gap: 0.5rem; font-weight: 500; font-size: 0.9rem; border-bottom: 3px solid transparent; color: #dbeafe; }
+        .nav-link:hover { color: #ffffff; background-color: rgba(255, 255, 255, 0.06); }
+        .nav-link.active { color: #ffffff; font-weight: 700; border-bottom: 3px solid #D4AF37; background-color: rgba(255, 255, 255, 0.08); }
+
         .content-section { display: none; animation: fadeIn 0.3s ease-in-out; }
         .content-section.active { display: block; }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .nav-link { cursor: pointer; transition: all 0.2s; border-radius: 0.5rem; padding: 0.75rem; display: block; }
-        .nav-link:hover { background-color: rgba(255,255,255,0.1); }
-        .nav-link.active { background-color: #3b82f6; font-bold: bold; }
-        @media (max-width: 768px) {
-            body { flex-direction: column; }
-            .sidebar { width: 100%; position: relative; height: auto; }
-            .main-wrapper { margin-left: 0; }
+
+        /* Dezenter Ken-Burns-Zoom-Effekt auf Titelbild */
+        @keyframes kenBurnsZoom {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .titelbild-zoom {
+            animation: kenBurnsZoom 22s ease-in-out infinite;
+        }
+
+        /* Call-to-Scroll Animation */
+        @keyframes gentleBounce {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 5px); }
+        }
+        .scroll-hint-anim {
+            animation: gentleBounce 1.8s ease-in-out infinite;
         }
     </style>
 </head>
 <body>
-    <aside class="sidebar">
-        <!-- Oberer Bereich Sidebar Navigation -->
-        <div>
-            <div class="text-2xl font-black mb-10 border-b border-blue-400 pb-4 italic uppercase tracking-tighter">Schachclub Lyss-Seeland</div>
-            <nav class="space-y-2">
-                <div onclick="showTab('home')" id="nav-home" class="nav-link active">Begrüssung & Aktuelles</div>
-                <div onclick="showTab('training')" id="nav-training" class="nav-link">Jugend & Erwachsene</div>
-                <div onclick="showTab('dokumente')" id="nav-dokumente" class="nav-link">Dokumente</div>
-                <div onclick="showTab('turnier')" id="nav-turnier" class="nav-link">Turniere</div>
-                <div onclick="showTab('links')" id="nav-links" class="nav-link">Links & Impressum</div>
+    <!-- HORIZONTALE TOP-NAVIGATION -->
+    <header class="top-header">
+        <div class="max-w-5xl mx-auto px-4 md:px-8 flex items-center justify-between md:justify-center min-h-[64px]">
+            <!-- Mobile Menü-Button -->
+            <span class="md:hidden text-xs font-bold uppercase tracking-widest text-blue-200">Navigation</span>
+            <button onclick="toggleMobileMenu()" aria-label="Menü öffnen" class="md:hidden px-3 py-1.5 border border-blue-400 text-white text-xs font-bold uppercase tracking-wider hover:bg-blue-800 transition">
+                Menü &#9776;
+            </button>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-2">
+                <div onclick="showTab('home')" id="nav-home" class="nav-link active">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span>Begrüssung &amp; Aktuelles</span>
+                </div>
+                <div onclick="showTab('training')" id="nav-training" class="nav-link">
+                    <!-- Icon Training: Aufgeschlagenes Buch -->
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <span>Jugend &amp; Erwachsene</span>
+                </div>
+                <div onclick="showTab('dokumente')" id="nav-dokumente" class="nav-link">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                    <span>Dokumente</span>
+                </div>
+                <div onclick="showTab('turnier')" id="nav-turnier" class="nav-link">
+                    <!-- Icon Tunier: Pokal / Trophäe -->
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 21h8m-4-4v4m-5.2-9.6A6 6 0 0012 17a6 6 0 005.2-5.6V4H6.8v7.4zM6.8 6H4v2a3 3 0 003 3m10.2-5H20v2a3 3 0 01-3 3"></path></svg>
+                    <span>Turniere</span>
+                </div>
+                <div onclick="showTab('links')" id="nav-links" class="nav-link">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                    <span>Links &amp; Impressum</span>
+                </div>
             </nav>
         </div>
-        
-        <!-- Unterer Bereich Sidebar Logo B -->
-        <div class="mt-auto pt-8">
-            <img src="B Hintergrund Weiss - Logo farbig.png" alt="Logo Schachclub Lyss-Seeland" class="w-full h-auto rounded-lg shadow-md bg-white p-2">
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-950 border-t border-blue-800 px-4 py-2 space-y-1">
+            <div onclick="showTab('home')" id="m-nav-home" class="block py-2.5 px-3 text-sm font-bold text-white border-l-4 border-[#D4AF37] bg-blue-900/60 cursor-pointer">Begrüssung &amp; Aktuelles</div>
+            <div onclick="showTab('training')" id="m-nav-training" class="block py-2.5 px-3 text-sm font-medium text-blue-100 hover:bg-blue-900/40 cursor-pointer">Jugend &amp; Erwachsene</div>
+            <div onclick="showTab('dokumente')" id="m-nav-dokumente" class="block py-2.5 px-3 text-sm font-medium text-blue-100 hover:bg-blue-900/40 cursor-pointer">Dokumente</div>
+            <div onclick="showTab('turnier')" id="m-nav-turnier" class="block py-2.5 px-3 text-sm font-medium text-blue-100 hover:bg-blue-900/40 cursor-pointer">Turniere</div>
+            <div onclick="showTab('links')" id="m-nav-links" class="block py-2.5 px-3 text-sm font-medium text-blue-100 hover:bg-blue-900/40 cursor-pointer">Links &amp; Impressum</div>
         </div>
-    </aside>
+    </header>
 
-    <div class="main-wrapper">
-        <header class="top-nav">
-            <span id="page-title" class="text-sm font-bold text-gray-500 uppercase tracking-widest">Home</span>
-        </header>
+    <!-- Sticky Breadcrumb-Leiste unter Menü -->
+    <div class="sub-nav">
+        <div class="max-w-5xl w-full mx-auto px-6 md:px-8 flex items-center justify-between">
+            <span id="page-title" class="text-xs font-bold text-gray-500 uppercase tracking-widest">Home</span>
+            <span class="text-xs text-gray-500 hidden sm:inline">Donnerstags ab 18:15 Uhr Jugend &bull; ab 20:00 Uhr Erwachsene</span>
+        </div>
+    </div>
 
-        <main class="max-w-4xl w-full mx-auto p-8 md:p-12">
-            <div id="home" class="content-section active space-y-16">
-                <section>
-                    <!-- Flex-Container für Überschrift und Logo C -->
-                    <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-6">
-                        <h1 class="text-5xl font-extrabold text-blue-900 leading-tight">Willkommen beim Schachclub Lyss-Seeland</h1>
-                        <img src="C Hintergrund Weiss - schwarz-weiss.png" alt="Logo Schwarz-Weiss" class="w-20 md:w-24 h-auto flex-shrink-0 object-contain">
-                    </div>
-                    
-                    <div class="bg-gray-50 p-6 rounded-xl border-l-8 border-blue-900 shadow-sm">
-                        <p class="text-xl">Spiellokal: <strong>Restaurant Weisses Kreuz</strong></p>
-                        <p class="text-gray-600 mt-2 italic text-lg">Schauen Sie an unserem Abend vorbei und spielen Sie eine Partie mit uns!</p>
-                    </div>
-                </section>
-                <section>
-                    <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">Aktuelles vom Klub</h2>
-                    <div class="p-6 bg-white border rounded-xl shadow-sm">
-                        <h3 class="font-bold text-blue-800 text-xl mb-3">Generalversammlung</h3>
-                        <ul class="list-disc ml-5 space-y-2 text-gray-700">
-                            <li>Keine Wechsel im Vorstand</li>
-                            <li>Matthias Stucki und Peter Raymond zu Ehrenmitgliedern gewählt - 50-jährige Mitgliedschaft beim Schachclub Lyss</li>
-                            <li>Erhöhung Aktivmitgliederbeiträge um 10.- (Grund: SSB Beitrag)</li>
-                        </ul>
-                    </div>
-                </section>
-            </div>
-
-            <div id="training" class="content-section space-y-8">
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="p-8 bg-blue-50 rounded-2xl border border-blue-100">
-                        <h3 class="text-2xl font-bold text-grey-800 mb-4">Jugendtraining</h3>
-                        <p class="font-bold text-xl">Donnerstags: 18:15 – 19:30</p>
-                        <p class="text-gray-600 italic">Schulhaus Kirchenfeld in Lyss</p>
-                        <p class="mt-4 text-gray-700">Die Förderung unserer Schachjugend liegt uns sehr am Herzen. Wir kümmern uns um die Ausbildung unserer Kinder und Jugendlichen.</p>
-                    </div>
-                    <div class="p-8 bg-white border border-gray-200 rounded-2xl">
-                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Erwachsene</h3>
-                        <p class="font-bold text-xl">Donnerstags: 20:00 – 23:30</p>
-                        <p class="text-gray-600 italic">Restaurant Weisses Kreuz</p>
-                        <p class="mt-4 text-gray-700">Immer donnerstags treffen wir uns ab 20 Uhr zum Trainieren und Spielen . Melden Sie sich und schauen Sie vorbei!</p>
-                    </div>
-                </div>
-            </div>
-
-            <div id="dokumente" class="content-section space-y-6">
-                <!-- Info-Box -->
-                <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-lg shadow-sm">
-                    <p class="text-blue-900 font-bold mb-1">Wichtiger Hinweis zur Nutzung</p>
-                    <p class="text-blue-800 text-sm"><strong>Um sich für ein Turnier anzumelden, gehen Sie auf unserer Internetseite auf den Reiter Turniere und füllen Sie das Anmeldeformular aus.</strong><br>Über die untenstehenden Links gelangen Sie direkt zu unseren öffentlichen Ordnern auf Google Drive, wo Sie alle Dokumente ansehen und herunterladen können.</p>
-                </div>
-
-                <h2 class="font-bold text-3xl text-gray-800 border-b pb-2 mt-8 mb-6">Allgemeines, Lysser Open und Lysser Jugend GP</h2>
-
-                <!-- KACHEL-LAYOUT FÜR ORDNER (Grid) -->
-                <div class="grid md:grid-cols-2 gap-6">
-                    
-                    <!-- Ordner 1: Allgemeines -->
-                    <div class="bg-white border p-6 rounded-xl shadow-sm flex flex-col">
-                        <h3 class="font-bold text-xl text-gray-800 mb-2 border-b pb-2">Allgemeines</h3>
-                        <p class="text-gray-600 mb-6 text-sm flex-grow">Trainingsplan und weitere Inhalte.</p>
-                        <div class="mt-auto">
-                            <a href="https://drive.google.com/drive/folders/1MMwjS83e9pg9-fiJ4-nXJL6qcZHBRLVc" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-3 px-4 rounded-lg transition duration-300">
-                                Ordner öffnen
-                            </a>
-                            <p class="text-xs text-gray-500 mt-2 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links')" class="underline hover:text-gray-700">Datenschutzerklärung</a>.</p>
-                        </div>
-                    </div>
-
-                    <!-- Ordner 2: Lysser Open -->
-                    <div class="bg-white border p-6 rounded-xl shadow-sm flex flex-col">
-                        <h3 class="font-bold text-xl text-gray-800 mb-2 border-b pb-2">Lysser Open 2026</h3>
-                        <p class="text-gray-600 mb-6 text-sm flex-grow">Alle aktuellen Dokumente vom Lysser Open 2026.</p>
-                        <div class="mt-auto">
-                            <a href="https://drive.google.com/drive/folders/1CJ-7QXTZpBG08_QpRu-VZR4SHV9qwxBN" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-3 px-4 rounded-lg transition duration-300">
-                                Ordner öffnen
-                            </a>
-                            <p class="text-xs text-gray-500 mt-2 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links')" class="underline hover:text-gray-700">Datenschutzerklärung</a>.</p>
-                        </div>
-                    </div>
-
-                    <!-- Ordner 3: Jugend GP -->
-                    <div class="bg-white border p-6 rounded-xl shadow-sm flex flex-col">
-                        <h3 class="font-bold text-xl text-gray-800 mb-2 border-b pb-2">Lysser Jugend GP 2026</h3>
-                        <p class="text-gray-600 mb-6 text-sm flex-grow">Alle aktuellen Dokumente vom Lysser Jugend GP 2026.</p>
-                        <div class="mt-auto">
-                            <a href="https://drive.google.com/drive/folders/1sXQc0XIF3dTtswj7_m0VCjqaXgUWOxfv" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-3 px-4 rounded-lg transition duration-300">
-                                Ordner öffnen
-                            </a>
-                            <p class="text-xs text-gray-500 mt-2 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links')" class="underline hover:text-gray-700">Datenschutzerklärung</a>.</p>
-                        </div>
-                    </div>
-
-                  
-                </div> 
-            </div>
-
-            <div id="turnier" class="content-section space-y-12">
-                <h2 class="text-4xl font-bold text-blue-900 italic">Turniere 2026</h2>
+    <main class="max-w-5xl w-full mx-auto p-6 md:p-10 flex-1">
+        <!-- TAB 1: HOME -->
+        <div id="home" class="content-section active space-y-12">
             
-                <div class="p-6 bg-blue-50 border border-blue-100 rounded-xl">
-                    <p class="text-lg text-blue-900 font-medium mb-4">Jetzt das Anmeldeformular unten erhalten. Melden Sie sich unten für ein Turnier an.</p>
+            <!-- GROSSES TITELBILD (Turnierraum: 100% Bild-Deckkraft + 60% Overlay) -->
+            <section class="border border-gray-200 bg-gray-900 overflow-hidden relative">
+                <div class="relative min-h-[440px] md:min-h-[480px] flex flex-col justify-between overflow-hidden">
+                    <img src="Titelbild.jpg" alt="Titelbild Turnierraum Restaurant Weisses Kreuz" class="absolute inset-0 w-full h-full object-cover titelbild-zoom opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-b from-gray-900/60 via-blue-950/60 to-gray-900/60"></div>
+
+                    <!-- Logo Schwarz-Weiss oben rechts -->
+                    <div class="relative z-10 p-6 md:p-8 flex justify-end">
+                        <img src="C Hintergrund Weiss - schwarz-weiss.png" alt="Logo Schwarz-Weiss" class="w-20 md:w-24 h-auto object-contain bg-white">
+                    </div>
+
+                    <!-- Grosse Hauptüberschrift + Wechselnde Infos -->
+                    <div class="relative z-10 px-12 md:px-20 pb-8 text-center flex flex-col items-center">
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight max-w-3xl mb-6 drop-shadow">
+                            Willkommen beim Schachclub Lyss-Seeland
+                        </h1>
+                        
+                        <div class="w-16 h-0.5 bg-[#D4AF37] mb-6"></div>
+
+                        <!-- Wechselnde Infos (Slider) -->
+                        <div class="max-w-xl mx-auto min-h-[145px] flex flex-col items-center justify-center">
+                            <span id="hero-slide-kicker" class="text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-1.5 drop-shadow">
+                                UNSER SPIELLOKAL
+                            </span>
+                            <h2 id="hero-slide-title" class="text-xl md:text-2xl font-bold text-white mb-2 drop-shadow">
+                                Restaurant Weisses Kreuz &amp; Schulhaus Kirchenfeld Lyss
+                            </h2>
+                            <p id="hero-slide-text" class="text-gray-100 text-sm md:text-base mb-6 drop-shadow">
+                                Schauen Sie an unserem Abend vorbei und spielen Sie eine Partie mit uns!
+                            </p>
+
+                            <!-- Dual Buttons -->
+                            <div class="flex flex-wrap items-center justify-center gap-3">
+                                <button id="hero-primary-btn" onclick="showTab('training')" class="bg-[#D4AF37] hover:bg-[#E6C200] text-gray-900 font-bold text-xs uppercase tracking-wider px-6 py-3 transition">
+                                    Trainingszeiten
+                                </button>
+                                <button id="hero-secondary-btn" onclick="showTab('turnier')" class="bg-transparent hover:bg-white/10 text-white font-bold text-xs uppercase tracking-wider px-6 py-3 border border-white transition">
+                                    Mehr erfahren
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slider-Punkte unten -->
+                        <div class="mt-6 flex items-center justify-center gap-2">
+                            <button onclick="setHeroSlide(0)" id="hero-dot-0" aria-label="Info 1" class="w-6 h-1.5 bg-[#D4AF37] transition-all"></button>
+                            <button onclick="setHeroSlide(1)" id="hero-dot-1" aria-label="Info 2" class="w-2 h-1.5 bg-white/50 transition-all"></button>
+                            <button onclick="setHeroSlide(2)" id="hero-dot-2" aria-label="Info 3" class="w-2 h-1.5 bg-white/50 transition-all"></button>
+                        </div>
+                    </div>
+
+                    <!-- Slider-Pfeile Links & Rechts -->
+                    <button onclick="changeHeroSlide(-1)" aria-label="Vorherige Info" class="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-white/90 hover:bg-white text-gray-900 font-bold flex items-center justify-center transition">
+                        &#10094;
+                    </button>
+                    <button onclick="changeHeroSlide(1)" aria-label="Nächste Info" class="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-white/90 hover:bg-white text-gray-900 font-bold flex items-center justify-center transition">
+                        &#10095;
+                    </button>
                 </div>
-                
-                <div class="flex flex-col md:flex-row gap-4">
-                    <select id="turnier-auswahl" onchange="handleTurnierSelection(this)" class="w-full md:w-1/2 p-3 bg-[#D4AF37] border border-[#E6C200] rounded text-gray-900 focus:border-[#CCAC00] focus:ring-2 focus:ring-[#FFD700]/50 outline-none transition">
+
+                <!-- Untere 4-Punkte-Highlight-Leiste -->
+                <div class="bg-blue-950 text-white border-t border-blue-900 grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-blue-900 text-xs font-semibold">
+                    <div onclick="showTab('turnier')" class="p-3.5 flex items-center justify-center gap-2 cursor-pointer hover:bg-blue-900 transition">
+                        <span class="text-[#D4AF37]">&#9632;</span>
+                        <span>Turniere 2026</span>
+                    </div>
+                    <div onclick="showTab('training')" class="p-3.5 flex items-center justify-center gap-2 cursor-pointer hover:bg-blue-900 transition">
+                        <span class="text-[#D4AF37]">&#9632;</span>
+                        <span>Donnerstag 20:00 Uhr</span>
+                    </div>
+                    <div onclick="showTab('training')" class="p-3.5 flex items-center justify-center gap-2 cursor-pointer hover:bg-blue-900 transition">
+                        <span class="text-[#D4AF37]">&#9632;</span>
+                        <span>Jugendtraining 18:15 Uhr</span>
+                    </div>
+                    <div onclick="showTab('training')" class="p-3.5 flex items-center justify-center gap-2 cursor-pointer hover:bg-blue-900 transition">
+                        <span class="text-[#D4AF37]">&#9632;</span>
+                        <span>Weisses Kreuz Lyss</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TURNIERE & DOKUMENTE 2026 IM ÜBERBLICK -->
+            <section class="bg-gray-50 border border-gray-200 p-6 md:p-8">
+                <div class="mb-4">
+                    <h2 class="text-2xl font-bold text-blue-900">Turniere &amp; Dokumente 2026 im Überblick</h2>
+                    <p class="text-gray-600 text-sm mt-1">Wählen Sie direkt ein Turnier aus, um Details, Anmelde-Status und den zugehörigen Dokumenten-Ordner anzuzeigen:</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <select id="home-turnier-auswahl" onchange="handleHomeTurnierSelection(this)" class="w-full p-3 bg-[#D4AF37] border border-[#E6C200] font-bold text-gray-900 focus:border-[#CCAC00] focus:ring-2 focus:ring-[#FFD700]/50 outline-none transition cursor-pointer">
                         <option value="">Turnier auswählen...</option>
                         <option value="Lysser Open 2026">Lysser Open 2026</option>
                         <option value="Lysser JGP">Lysser JGP</option>
                     </select>
-
-                    <select id="ordner-auswahl" onchange="handleOrdnerSelection(this)" class="w-full md:w-1/2 p-3 bg-blue-100 border border-blue-200 rounded text-blue-900 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/50 outline-none transition">
-                        <option value="">Turnierresultate anzeigen</option>
-                        <option value="1CJ-7QXTZpBG08_QpRu-VZR4SHV9qwxBN">Lysser Open 2026</option>
-                        <option value="1sXQc0XIF3dTtswj7_m0VCjqaXgUWOxfv">Lysser JGP</option>
-                    </select>
+                    <button onclick="showTab('dokumente')" class="w-full p-3 bg-blue-100 hover:bg-blue-200 border border-blue-200 font-bold text-blue-900 transition text-center">
+                        Alle Vereinsdokumente ansehen
+                    </button>
                 </div>
 
-                <div id="ordner-container" class="hidden bg-white border p-6 rounded-xl shadow-sm flex flex-col">
-                    <h3 id="ordner-titel" class="font-bold text-xl text-gray-800 mb-2 border-b pb-2">Turnierordner</h3>
-                    <div class="mt-4">
-                        <a id="ordner-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-3 px-4 rounded-lg transition duration-300">
-                            Ordner öffnen
+                <!-- Gespiegelter Container auf Home -->
+                <div id="home-turnier-mirror-container" class="hidden mt-6 bg-white border border-gray-200 p-6 flex flex-col">
+                    <h3 id="home-mirror-titel" class="font-bold text-xl text-gray-800 mb-2 border-b pb-2">Turnier</h3>
+                    <p id="home-mirror-desc" class="text-gray-600 text-sm mb-4"></p>
+                    <div class="grid md:grid-cols-2 gap-4 mt-2">
+                        <button id="home-mirror-anmelde-btn" onclick="triggerTournamentAlert()" class="w-full bg-[#D4AF37] hover:bg-[#E6C200] text-gray-900 font-bold py-[18px] px-4 border border-[#E6C200] transition">
+                            Jetzt für dieses Turnier anmelden
+                        </button>
+                        <a id="home-mirror-ordner-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-[18px] px-4 transition">
+                            Turnierordner öffnen
                         </a>
-                        <p class="text-xs text-gray-500 mt-2 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links')" class="underline hover:text-gray-700">Datenschutzerklärung</a>.</p>
+                    </div>
+                    <div class="mt-2 bg-gray-800 border border-gray-700 p-2.5">
+                        <p class="text-xs text-gray-200 text-center leading-tight">Mit Klick auf „Turnierordner öffnen“ stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-gray-300">Datenschutzerklärung</a>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AKTUELLES VOM KLUB -->
+            <section>
+                <div class="mb-6 border-b border-gray-200 pb-2">
+                    <h2 class="text-3xl font-bold text-gray-800">Aktuelles vom Klub</h2>
+                </div>
+                <div class="p-6 bg-white border border-gray-200">
+                    <h3 class="font-bold text-blue-800 text-xl mb-3">Generalversammlung</h3>
+                    <ul class="list-disc ml-5 space-y-2 text-gray-700">
+                        <li>Keine Wechsel im Vorstand</li>
+                        <li>Matthias Stucki und Peter Raymond zu Ehrenmitgliedern gewählt - 50-jährige Mitgliedschaft beim Schachclub Lyss</li>
+                        <li>Erhöhung Aktivmitgliederbeiträge um 10.- (Grund: SSB Beitrag)</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 2: TRAINING -->
+        <div id="training" class="content-section space-y-10">
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Jugendtraining -->
+                <div class="p-8 bg-blue-50 border border-blue-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-blue-200 pb-3 mb-4">
+                            <h3 class="text-2xl font-bold text-gray-800">Jugendtraining</h3>
+                            <!-- Piktogramm Jugend -->
+                            <span class="p-2 bg-blue-900 text-white" title="Jugendtraining">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                                    <circle cx="12" cy="8" r="3.2"/>
+                                    <path d="M6.8 20c0-3.1 2.3-5.6 5.2-5.6s5.2 2.5 5.2 5.6H6.8z"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <p class="font-bold text-xl text-gray-900">Donnerstags: 18:15 – 19:30</p>
+                        <p class="text-gray-600 italic">Schulhaus Kirchenfeld in Lyss</p>
+                        <p class="mt-4 text-gray-700">Die Förderung unserer Schachjugend liegt uns sehr am Herzen. Wir kümmern uns um die Ausbildung unserer Kinder und Jugendlichen.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-blue-200 space-y-2">
+                        <button onclick="downloadICS('jugend')" class="w-full bg-white hover:bg-gray-100 text-blue-900 font-bold py-2.5 px-4 border border-blue-200 text-xs uppercase tracking-wider transition">
+                            Donnerstagtraining in meinen Kalender eintragen
+                        </button>
+                        <button onclick="showTab('turnier')" class="w-full bg-[#D4AF37] hover:bg-[#E6C200] text-gray-900 font-bold py-2.5 px-4 border border-[#E6C200] text-xs uppercase tracking-wider transition">
+                            Zu den Turnieren &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Erwachsene -->
+                <div class="p-8 bg-white border border-gray-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-gray-200 pb-3 mb-4">
+                            <h3 class="text-2xl font-bold text-gray-800">Erwachsene</h3>
+                            <!-- Piktogramm Erwachsene: Klar konturierter Kopf mit markantem Vollbart, Schnurrbart-Aussparung & breitem Torso -->
+                            <span class="p-2 bg-gray-900 text-white" title="Erwachsene">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                                    <!-- Oberer Kopf / Gesichtskontur -->
+                                    <path d="M8 8.2V7a4 4 0 0 1 8 0v1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                    <!-- Ausgeprägter Vollbart -->
+                                    <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M7.2 8.2c0 3.4 2 6.1 4.8 6.1s4.8-2.7 4.8-6.1c-.9.8-2.2 1.1-3.3 1.1-.6 0-1.1-.3-1.5-.6-.4.3-.9.6-1.5.6-1.1 0-2.4-.3-3.3-1.1zm3.3 2.5h3v1h-3v-1z"/>
+                                    <!-- Breiter Erwachsenen-Torso -->
+                                    <path fill="currentColor" d="M4.5 21c0-3.4 3.2-5.8 7.5-5.8s7.5 2.4 7.5 5.8h-15z"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <p class="font-bold text-xl text-gray-900">Donnerstags: 20:00 – 23:30</p>
+                        <p class="text-gray-600 italic">Restaurant Weisses Kreuz, 1. Stock</p>
+                        <p class="mt-4 text-gray-700">Immer donnerstags treffen wir uns ab 20 Uhr zum Trainieren und Spielen. Melden Sie sich und schauen Sie vorbei!</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-200 space-y-2">
+                        <button onclick="downloadICS('erwachsene')" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold py-2.5 px-4 border border-gray-300 text-xs uppercase tracking-wider transition">
+                            Donnerstagtraining in meinen Kalender eintragen
+                        </button>
+                        <button onclick="showTab('turnier')" class="w-full bg-[#D4AF37] hover:bg-[#E6C200] text-gray-900 font-bold py-2.5 px-4 border border-[#E6C200] text-xs uppercase tracking-wider transition">
+                            Zu den Turnieren &rarr;
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <div id="links" class="content-section">
-                <h2 class="text-3xl font-bold text-gray-800 mb-8">Links & Impressum</h2>
-                <div class="space-y-6">
-                    <div class="flex flex-wrap gap-4">
-                        <a href="https://www.seelandhotel.ch/de/" target="_blank" class="px-6 py-3 bg-gray-100 rounded-lg hover:bg-gray-200 underline">Hotel Restaurant Weisses Kreuz</a>
-                        <a href="https://new.swisschess.dev/de/home" target="_blank" class="px-6 py-3 bg-gray-100 rounded-lg hover:bg-gray-200 underline">Neue SSB Seite</a>
-                        <a href="https://www.bernerschach.com/" target="_blank" class="px-6 py-3 bg-gray-100 rounded-lg hover:bg-gray-200 underline">Bernische Schachvereinigung</a>
+            <!-- Akkordeon-Schnellfragen (FAQ) -->
+            <div class="bg-white border border-gray-200 flex flex-col">
+                <div class="bg-gray-900 text-white px-6 py-3">
+                    <h3 class="font-bold uppercase tracking-wider text-sm">Häufige Fragen (FAQ) für Interessierte &amp; Gäste</h3>
+                </div>
+                <div class="p-6 divide-y divide-gray-200">
+                    <div class="py-3 first:pt-0">
+                        <button onclick="toggleFaq(1)" class="w-full flex items-center justify-between text-left font-bold text-gray-800 hover:text-blue-800">
+                            <span>Kann ich ohne Anmeldung vorbeikommen?</span>
+                            <span id="faq-icon-1" class="font-bold text-lg text-blue-900">+</span>
+                        </button>
+                        <p id="faq-content-1" class="hidden mt-2 text-sm text-gray-600">
+                            Ja! Schauen Sie donnerstags ab 20:00 Uhr einfach im Restaurant Weisses Kreuz (1. Stock) vorbei und spielen Sie eine Partie mit uns. Für Kinder und Jugendliche findet zudem bereits ab 18:15 Uhr das Jugendtraining im Schulhaus Kirchenfeld statt.
+                        </p>
+                    </div>
+                    <div class="py-3">
+                        <button onclick="toggleFaq(2)" class="w-full flex items-center justify-between text-left font-bold text-gray-800 hover:text-blue-800">
+                            <span>Für wen eignet sich das Jugendtraining?</span>
+                            <span id="faq-icon-2" class="font-bold text-lg text-blue-900">+</span>
+                        </button>
+                        <p id="faq-content-2" class="hidden mt-2 text-sm text-gray-600">
+                            Das Training im Schulhaus Kirchenfeld (18:15 bis 19:30 Uhr) richtet sich an Kinder und Jugendliche aller Spielstärken.
+                        </p>
+                    </div>
+                    <div class="py-3">
+                        <button onclick="toggleFaq(3)" class="w-full flex items-center justify-between text-left font-bold text-gray-800 hover:text-blue-800">
+                            <span>Muss ich eigenes Schachmaterial mitbringen?</span>
+                            <span id="faq-icon-3" class="font-bold text-lg text-blue-900">+</span>
+                        </button>
+                        <p id="faq-content-3" class="hidden mt-2 text-sm text-gray-600">
+                            Nein, sämtliches Spielmaterial (Bretter, Figuren und Schachuhren) ist im Spiellokal und im Jugendtraining ausreichend vorhanden.
+                        </p>
+                    </div>
+                    <div class="py-3 last:pb-0">
+                        <button onclick="toggleFaq(4)" class="w-full flex items-center justify-between text-left font-bold text-gray-800 hover:text-blue-800">
+                            <span>Wie melde ich mich für Turniere an?</span>
+                            <span id="faq-icon-4" class="font-bold text-lg text-blue-900">+</span>
+                        </button>
+                        <p id="faq-content-4" class="hidden mt-2 text-sm text-gray-600">
+                            Über den Reiter „Turniere“ können Sie das gewünschte Turnier auswählen und sich verbindlich über das Formular anmelden.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: DOKUMENTE -->
+        <div id="dokumente" class="content-section space-y-8">
+            <h2 class="font-bold text-3xl text-gray-800 border-b pb-2">Allgemeines, Lysser Open und Lysser Jugend GP</h2>
+
+            <!-- KACHEL-LAYOUT FÜR ORDNER (Grid) -->
+            <div class="grid md:grid-cols-3 gap-6">
+                
+                <!-- Ordner 1: Allgemeines -->
+                <div class="bg-white border border-gray-200 p-6 flex flex-col justify-between">
+                    <h3 class="font-bold text-xl text-gray-800 mb-5 border-b pb-2">Allgemeines</h3>
+                    <div class="mt-auto">
+                        <a href="https://drive.google.com/drive/folders/1MMwjS83e9pg9-fiJ4-nXJL6qcZHBRLVc" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-[18px] px-4 transition duration-300">
+                            Ordner öffnen
+                        </a>
+                        <div class="mt-2 bg-gray-800 border border-gray-700 p-2.5">
+                            <p class="text-xs text-gray-200 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-gray-300">Datenschutzerklärung</a>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ordner 2: Lysser Open -->
+                <div class="bg-white border border-gray-200 p-6 flex flex-col justify-between">
+                    <h3 class="font-bold text-xl text-gray-800 mb-5 border-b pb-2">Lysser Open 2026</h3>
+                    <div class="mt-auto">
+                        <a href="https://drive.google.com/drive/folders/1CJ-7QXTZpBG08_QpRu-VZR4SHV9qwxBN" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-[18px] px-4 transition duration-300">
+                            Ordner öffnen
+                        </a>
+                        <div class="mt-2 bg-gray-800 border border-gray-700 p-2.5">
+                            <p class="text-xs text-gray-200 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-gray-300">Datenschutzerklärung</a>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ordner 3: Jugend GP -->
+                <div class="bg-white border border-gray-200 p-6 flex flex-col justify-between">
+                    <h3 class="font-bold text-xl text-gray-800 mb-5 border-b pb-2">Lysser Jugend GP 2026</h3>
+                    <div class="mt-auto">
+                        <a href="https://drive.google.com/drive/folders/1sXQc0XIF3dTtswj7_m0VCjqaXgUWOxfv" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-[18px] px-4 transition duration-300">
+                            Ordner öffnen
+                        </a>
+                        <div class="mt-2 bg-gray-800 border border-gray-700 p-2.5">
+                            <p class="text-xs text-gray-200 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-gray-300">Datenschutzerklärung</a>.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!--Info-Banner unten + Wortlinks -->
+            <div class="bg-blue-50 border-l-4 border-blue-600 p-4">
+                <p class="text-blue-800 text-sm"><strong>Um sich für ein <a href="#" onclick="showTab('turnier'); return false;" class="underline hover:text-blue-950">Turnier</a> anzumelden, gehen Sie auf unserer Internetseite auf den Reiter <a href="#" onclick="showTab('turnier'); return false;" class="underline hover:text-blue-950">Turniere</a> und füllen Sie das Anmeldeformular aus.</strong><br>Über die obenstehenden Links gelangen Sie direkt zu unseren öffentlichen Ordnern auf Google Drive, wo Sie alle Dokumente ansehen und herunterladen können.</p>
+            </div>
+        </div>
+
+        <!-- TAB 4: TURNIERE (Spiegel Logik) -->
+        <div id="turnier" class="content-section space-y-8">
+            <h2 class="text-4xl font-bold text-blue-900 italic border-b pb-3">Turniere 2026</h2>
+        
+            <div class="p-6 bg-blue-50 border border-blue-100">
+                <p class="text-lg text-blue-900 font-medium">Jetzt das Anmeldeformular unten erhalten. Melden Sie sich unten für ein Turnier an.</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-4">
+                <select id="turnier-auswahl" onchange="handleTurnierSelection(this)" class="w-full md:w-1/2 p-3 bg-[#D4AF37] border border-[#E6C200] text-gray-900 font-bold focus:border-[#CCAC00] focus:ring-2 focus:ring-[#FFD700]/50 outline-none transition cursor-pointer">
+                    <option value="">Turnier auswählen...</option>
+                    <option value="Lysser Open 2026">Lysser Open 2026</option>
+                    <option value="Lysser JGP">Lysser JGP</option>
+                </select>
+
+                <select id="ordner-auswahl" onchange="handleOrdnerSelection(this)" class="w-full md:w-1/2 p-3 bg-blue-100 border border-blue-200 text-blue-900 font-bold focus:border-blue-400 focus:ring-2 focus:ring-blue-500/50 outline-none transition cursor-pointer">
+                    <option value="">Turnierresultate anzeigen</option>
+                    <option value="1CJ-7QXTZpBG08_QpRu-VZR4SHV9qwxBN">Lysser Open 2026</option>
+                    <option value="1sXQc0XIF3dTtswj7_m0VCjqaXgUWOxfv">Lysser JGP</option>
+                </select>
+            </div>
+
+            <!-- Gespiegelter Container für Turnier-Auswahl -->
+            <div id="turnier-mirror-container" class="hidden bg-white border border-gray-200 p-6 flex flex-col">
+                <h3 id="turnier-mirror-titel" class="font-bold text-xl text-gray-800 mb-2 border-b pb-2">Turnier</h3>
+                <p id="turnier-mirror-info" class="text-sm text-gray-600 mb-4"></p>
+                <div class="grid md:grid-cols-2 gap-4 mt-2">
+                    <button onclick="triggerTournamentAlert()" class="block text-center w-full bg-[#D4AF37] hover:bg-[#E6C200] text-gray-900 font-bold py-[18px] px-4 border border-[#E6C200] transition duration-300">
+                        Jetzt für dieses Turnier anmelden
+                    </button>
+                    <a id="turnier-mirror-folder" href="#" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-[18px] px-4 transition duration-300">
+                        Turnierordner öffnen
+                    </a>
+                </div>
+                <div class="mt-2 bg-gray-800 border border-gray-700 p-2.5">
+                    <p class="text-xs text-gray-200 text-center leading-tight">Mit Klick auf „Turnierordner öffnen“ stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-gray-300">Datenschutzerklärung</a>.</p>
+                </div>
+            </div>
+
+            <!-- Originaler Container für Turnierresultate -->
+            <div id="ordner-container" class="hidden bg-white border border-gray-200 p-6 flex flex-col">
+                <h3 id="ordner-titel" class="font-bold text-xl text-gray-800 mb-2 border-b pb-2">Turnierordner</h3>
+                <div class="mt-4">
+                    <a id="ordner-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-[18px] px-4 transition duration-300">
+                        Ordner öffnen
+                    </a>
+                    <div class="mt-2 bg-gray-800 border border-gray-700 p-2.5">
+                        <p class="text-xs text-gray-200 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-gray-300">Datenschutzerklärung</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: LINKS & IMPRESSUM -->
+        <div id="links" class="content-section">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 border-b pb-2">Links &amp; Impressum</h2>
+            <div class="space-y-6">
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://www.seelandhotel.ch/de/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-gray-100 hover:bg-gray-200 underline">Hotel Restaurant Weisses Kreuz</a>
+                    <a href="https://new.swisschess.dev/de/home" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-gray-100 hover:bg-gray-200 underline">Neue SSB Seite</a>
+                    <a href="https://www.bernerschach.com/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-gray-100 hover:bg-gray-200 underline">Bernische Schachvereinigung</a>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-6 bg-blue-50 border border-blue-100">
+                        <p class="text-sm text-blue-600 font-bold mb-1 uppercase">Impressum</p>
+                        <ul class="space-y-2 text-gray-700">
+                            <li>Schachclub Lyss-Seeland</li>
+                            <li>Allenwil 301, 3054 Schüpfen</li>
+                            <li>Vereinspräsident: Victor Balli</li>
+                            <li>E-Mail Kontakt: victorballi@bluewin.ch</li>
+                        </ul> 
                     </div>
                     
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <div class="p-6 bg-blue-50 rounded-lg">
-                            <p class="text-sm text-blue-600 font-bold mb-1 uppercase">Impressum</p>
-                            <ul class="space-y-2 text-gray-700">
-                                <li>Schachclub Lyss-Seeland</li>
-                                <li>Allenwil 301, 3054 Schüpfen</li>
-                                <li>Vereinspräsident: Victor Balli</li>
-                                <li>E-Mail Kontakt: victorballi@bluewin.ch</li>
-                            </ul> 
+                    <div class="p-6 bg-gray-50 border border-gray-200 flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 font-bold mb-1 uppercase">Datenschutz</p>
+                            <p class="text-sm text-gray-600 mb-4">Hier finden Sie alle Informationen zum Umgang mit Ihren Daten sowie zur Nutzung unserer Dienste.</p>
                         </div>
-                        
-                        <div class="p-6 bg-gray-50 border border-gray-200 rounded-lg flex flex-col justify-between">
-                            <div>
-                                <p class="text-sm text-gray-600 font-bold mb-1 uppercase">Datenschutz</p>
-                                <p class="text-sm text-gray-600 mb-4">Hier finden Sie alle Informationen zum Umgang mit Ihren Daten sowie zur Nutzung unserer Dienste.</p>
-                            </div>
-                            <a href="Datenschutzerklaerung.pdf" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 font-bold py-2 px-4 rounded transition duration-300">
-                                Datenschutzerklärung (PDF)
-                            </a>
-                        </div>
+                        <a href="Datenschutzerklaerung.pdf" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 font-bold py-2 px-4 transition duration-300">
+                            Datenschutzerklärung (PDF)
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </main>
+
+    <!-- Call-to-Scroll Hinweis (erscheint nach 2 Sekunden bei längeren Abschnitten) -->
+    <button id="scroll-hint" onclick="scrollDownSmooth()" aria-label="Weiter nach unten scrollen" class="hidden fixed bottom-6 left-1/2 z-40 scroll-hint-anim bg-[#1e3a8a] hover:bg-blue-950 text-white border border-[#D4AF37] px-4 py-2 text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-md transition">
+        <span>Weiter nach unten</span>
+        <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+    </button>
+
+    <!-- Quick-Info-Footer am Seitenende -->
+    <footer class="bg-gray-900 text-gray-300 border-t border-gray-800 mt-12">
+        <div class="max-w-5xl mx-auto px-6 md:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+            <div class="text-center md:text-left">
+                <strong class="text-white uppercase tracking-wider">Schachclub Lyss-Seeland</strong>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <span>Spielabend: Donnerstags</span>
+                <span class="text-gray-600">|</span>
+                <button onclick="showTab('links')" class="underline hover:text-white transition">Impressum &amp; Datenschutz</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL FÜR TURNIERANMELDUNG -->
+    <div id="formular-bereich" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 backdrop-blur-sm">
+        <div class="bg-gray-900 p-8 shadow-2xl w-11/12 max-w-3xl relative border-t-4 border-blue-600">
+            <button onclick="closeForm()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-3xl font-bold leading-none">&times;</button>
+            <h3 id="formular-titel" class="text-3xl font-bold mb-6 text-center text-white">Anmeldung</h3>
+            <form id="turnier-form" name="turnier_anmeldung" method="POST" data-netlify="true">
+                <input type="text" name="honeypot" style="display:none">
+                <input type="hidden" id="gewaehltes_turnier" name="gewaehltes_turnier">
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Fidenummer *</label>
+                    <input type="text" id="fidenummer-input" name="fidenummer" required class="w-full p-3 bg-gray-800 border border-gray-700 text-white focus:border-blue-500 transition-colors">
+                    
+                    <div class="mt-3 flex items-center">
+                        <input type="checkbox" id="no-fide" onchange="toggleFide(this)" class="w-4 h-4 text-blue-600 bg-gray-800 border-gray-600 cursor-pointer">
+                        <label for="no-fide" class="ml-2 text-sm text-gray-300 cursor-pointer hover:text-white transition">Ich habe (noch) keine Fidenummer</label>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-5 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Vorname *</label>
+                        <input type="text" name="vorname" required class="w-full p-3 bg-gray-800 border border-gray-700 text-white focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Name *</label>
+                        <input type="text" name="nachname" required class="w-full p-3 bg-gray-800 border border-gray-700 text-white focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">E-Mail Adresse *</label>
+                        <input type="email" name="email" required class="w-full p-3 bg-gray-800 border border-gray-700 text-white focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Telefon (optional)</label>
+                        <input type="tel" name="telefon" class="w-full p-3 bg-gray-800 border border-gray-700 text-white focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center mt-6">
+                    <button id="submit-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-10 shadow-md transition duration-300" type="submit">
+                        Verbindlich anmelden
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
     
     <script>
+        // Wechselnde Infos auf dem Titelbild
+        const heroSlides = [
+            {
+                kicker: 'UNSER SPIELLOKAL',
+                title: 'Restaurant Weisses Kreuz & Schulhaus Kirchenfeld Lyss',
+                text: 'Schauen Sie an unserem Abend vorbei und spielen Sie eine Partie mit uns!',
+                primaryText: 'Trainingszeiten',
+                primaryTab: 'training',
+                secondaryText: 'Mehr erfahren',
+                secondaryTab: 'links'
+            },
+            {
+                kicker: 'DONNERSTAGSTRAINING',
+                title: 'Jugend (18:15) & Erwachsene (20:00)',
+                text: 'Wöchentliches Training im Schulhaus Kirchenfeld (Jugend) und im Weissen Kreuz (Erwachsene).',
+                primaryText: 'Details zum Training',
+                primaryTab: 'training',
+                secondaryText: 'Dokumente & Pläne',
+                secondaryTab: 'dokumente'
+            },
+            {
+                kicker: 'TURNIERE 2026',
+                title: 'Lysser Open & Lysser Jugend GP',
+                text: 'Alle Informationen, Ausschreibungen und Resultate zu unseren Jahresturnieren.',
+                primaryText: 'Zu den Turnieren',
+                primaryTab: 'turnier',
+                secondaryText: 'Turnierordner',
+                secondaryTab: 'dokumente'
+            }
+        ];
+        let currentHeroSlide = 0;
+
+        function renderHeroSlide() {
+            const slide = heroSlides[currentHeroSlide];
+            document.getElementById('hero-slide-kicker').innerText = slide.kicker;
+            document.getElementById('hero-slide-title').innerText = slide.title;
+            document.getElementById('hero-slide-text').innerText = slide.text;
+
+            const pBtn = document.getElementById('hero-primary-btn');
+            const sBtn = document.getElementById('hero-secondary-btn');
+            pBtn.innerText = slide.primaryText;
+            pBtn.setAttribute('onclick', `showTab('${slide.primaryTab}')`);
+            sBtn.innerText = slide.secondaryText;
+            sBtn.setAttribute('onclick', `showTab('${slide.secondaryTab}')`);
+
+            for (let i = 0; i < heroSlides.length; i++) {
+                const dot = document.getElementById('hero-dot-' + i);
+                if (i === currentHeroSlide) {
+                    dot.className = 'w-6 h-1.5 bg-[#D4AF37] transition-all';
+                } else {
+                    dot.className = 'w-2 h-1.5 bg-white/50 transition-all';
+                }
+            }
+        }
+
+        function changeHeroSlide(dir) {
+            currentHeroSlide = (currentHeroSlide + dir + heroSlides.length) % heroSlides.length;
+            renderHeroSlide();
+        }
+
+        function setHeroSlide(index) {
+            currentHeroSlide = index;
+            renderHeroSlide();
+        }
+
+        setInterval(function() {
+            changeHeroSlide(1);
+        }, 6000);
+
+        // Call-to-Scroll 
+        let scrollHintTimer = null;
+        let activeTabId = 'home';
+        const longTabs = ['home', 'training'];
+
+        function hideScrollHint() {
+            const hint = document.getElementById('scroll-hint');
+            if (hint) hint.classList.add('hidden');
+            if (scrollHintTimer) {
+                clearTimeout(scrollHintTimer);
+                scrollHintTimer = null;
+            }
+        }
+
+        function scheduleScrollHint(tabId) {
+            hideScrollHint();
+            if (!longTabs.includes(tabId)) return;
+
+            scrollHintTimer = setTimeout(function() {
+                const canScroll = document.documentElement.scrollHeight > window.innerHeight + 60;
+                if (activeTabId === tabId && window.scrollY < 80 && canScroll) {
+                    const hint = document.getElementById('scroll-hint');
+                    if (hint) hint.classList.remove('hidden');
+                }
+            }, 2000);
+        }
+
+        function scrollDownSmooth() {
+            hideScrollHint();
+            window.scrollBy({ top: 420, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 60) {
+                hideScrollHint();
+            }
+        }, { passive: true });
+
+        // Mobile Hamburger Menü
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Zuordnung Turniere Drive-Ordnern für Spiegel-Logik
+        const tournamentData = {
+            'Lysser Open 2026': {
+                folderId: '1CJ-7QXTZpBG08_QpRu-VZR4SHV9qwxBN',
+                info: 'Alle aktuellen Dokumente, Ausschreibungen und Resultate vom Lysser Open 2026.'
+            },
+            'Lysser JGP': {
+                folderId: '1sXQc0XIF3dTtswj7_m0VCjqaXgUWOxfv',
+                info: ''
+            }
+        };
+
         function showTab(tabId) {
+            activeTabId = tabId;
             document.querySelectorAll('.content-section').forEach(section => {
                 section.classList.remove('active');
             });
             document.getElementById(tabId).classList.add('active');
+            
             document.querySelectorAll('.nav-link').forEach(link => {
                 link.classList.remove('active');
             });
             document.getElementById('nav-' + tabId).classList.add('active');
+
+            ['home', 'training', 'dokumente', 'turnier', 'links'].forEach(id => {
+                const mLink = document.getElementById('m-nav-' + id);
+                if (mLink) {
+                    if (id === tabId) {
+                        mLink.className = 'block py-2.5 px-3 text-sm font-bold text-white border-l-4 border-[#D4AF37] bg-blue-900/60 cursor-pointer';
+                    } else {
+                        mLink.className = 'block py-2.5 px-3 text-sm font-medium text-blue-100 hover:bg-blue-900/40 cursor-pointer';
+                    }
+                }
+            });
+
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
             
             const titles = {
                 'home': 'Home',
@@ -235,18 +718,59 @@
             };
             document.getElementById('page-title').innerText = titles[tabId];
             window.scrollTo(0, 0);
+            scheduleScrollHint(tabId);
         }
 
+        // Gespiegelte Logik "Turniere"
         function handleTurnierSelection(selectElement) {
             const auswahl = selectElement.value;
-            if (auswahl === 'Lysser JGP') {
-                alert('Dieses Turnier ist zurzeit nicht verfügbar.');
-                selectElement.value = '';
-            } else if (auswahl === 'Lysser Open 2026') {
-                alert('Dieses Turnier ist zurzeit nicht verfügbar.');
-                selectElement.value = '';
+            const mirrorContainer = document.getElementById('turnier-mirror-container');
+            const mirrorTitel = document.getElementById('turnier-mirror-titel');
+            const mirrorInfo = document.getElementById('turnier-mirror-info');
+            const mirrorFolder = document.getElementById('turnier-mirror-folder');
+
+            if (auswahl && tournamentData[auswahl]) {
+                mirrorTitel.innerText = auswahl;
+                if (tournamentData[auswahl].info) {
+                    mirrorInfo.innerText = tournamentData[auswahl].info;
+                    mirrorInfo.classList.remove('hidden');
+                } else {
+                    mirrorInfo.innerText = '';
+                    mirrorInfo.classList.add('hidden');
+                }
+                mirrorFolder.href = "https://drive.google.com/drive/folders/" + tournamentData[auswahl].folderId;
+                mirrorContainer.classList.remove('hidden');
+            } else {
+                mirrorContainer.classList.add('hidden');
             }
-            selectElement.value = ''; 
+        }
+
+        // Gespiegelte Logik Startseite ("Home")
+        function handleHomeTurnierSelection(selectElement) {
+            const auswahl = selectElement.value;
+            const container = document.getElementById('home-turnier-mirror-container');
+            const titel = document.getElementById('home-mirror-titel');
+            const desc = document.getElementById('home-mirror-desc');
+            const link = document.getElementById('home-mirror-ordner-link');
+
+            if (auswahl && tournamentData[auswahl]) {
+                titel.innerText = auswahl;
+                if (tournamentData[auswahl].info) {
+                    desc.innerText = tournamentData[auswahl].info;
+                    desc.classList.remove('hidden');
+                } else {
+                    desc.innerText = '';
+                    desc.classList.add('hidden');
+                }
+                link.href = "https://drive.google.com/drive/folders/" + tournamentData[auswahl].folderId;
+                container.classList.remove('hidden');
+            } else {
+                container.classList.add('hidden');
+            }
+        }
+
+        function triggerTournamentAlert() {
+            alert('Dieses Turnier ist zurzeit nicht verfügbar.');
         }
 
         function handleOrdnerSelection(selectElement) {
@@ -263,6 +787,70 @@
             } else {
                 container.classList.add('hidden');
             }
+        }
+
+        // FAQ Akkordeon
+        function toggleFaq(index) {
+            const content = document.getElementById('faq-content-' + index);
+            const icon = document.getElementById('faq-icon-' + index);
+            const isHidden = content.classList.contains('hidden');
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.innerText = '−';
+            } else {
+                content.classList.add('hidden');
+                icon.innerText = '+';
+            }
+        }
+
+        // Lokaler .ics Kalender-Generator im Browser
+        function downloadICS(type) {
+            let title = '';
+            let location = '';
+            let description = '';
+            let dtStart = '';
+            let dtEnd = '';
+            let rrule = '';
+
+            if (type === 'jugend') {
+                title = 'Donnerstagtraining (Jugend) - Schachclub Lyss-Seeland';
+                location = 'Schulhaus Kirchenfeld in Lyss';
+                description = 'Donnerstagtraining in meinen Kalender eintragen: Jugendtraining (18:15 - 19:30 Uhr) beim Schachclub Lyss-Seeland.';
+                dtStart = '20260108T181500';
+                dtEnd = '20260108T193000';
+                rrule = 'RRULE:FREQ=WEEKLY;BYDAY=TH\r\n';
+            } else if (type === 'erwachsene') {
+                title = 'Donnerstagtraining (Erwachsene) - Schachclub Lyss-Seeland';
+                location = 'Restaurant Weisses Kreuz, 1. Stock, Lyss';
+                description = 'Donnerstagtraining in meinen Kalender eintragen: Trainings- und Spielabend für Erwachsene (20:00 - 23:30 Uhr) beim Schachclub Lyss-Seeland.';
+                dtStart = '20260108T200000';
+                dtEnd = '20260108T233000';
+                rrule = 'RRULE:FREQ=WEEKLY;BYDAY=TH\r\n';
+            }
+
+            const icsContent =
+                'BEGIN:VCALENDAR\r\n' +
+                'VERSION:2.0\r\n' +
+                'PRODID:-//Schachclub Lyss-Seeland//DE\r\n' +
+                'BEGIN:VEVENT\r\n' +
+                'SUMMARY:' + title + '\r\n' +
+                'DTSTART:' + dtStart + '\r\n' +
+                'DTEND:' + dtEnd + '\r\n' +
+                rrule +
+                'LOCATION:' + location + '\r\n' +
+                'DESCRIPTION:' + description + '\r\n' +
+                'END:VEVENT\r\n' +
+                'END:VCALENDAR';
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'donnerstagtraining-schachclub-lyss-' + type + '.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
         }
 
         function openForm(turnierName) {
@@ -347,56 +935,11 @@
                 btn.innerText = 'Verbindlich anmelden';
             });
         });
+
+        // Call-to-Scroll 
+        window.addEventListener('load', function() {
+            scheduleScrollHint('home');
+        });
     </script>
-
-    <div id="formular-bereich" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 backdrop-blur-sm">
-        <div class="bg-gray-900 p-8 rounded-xl shadow-2xl w-11/12 max-w-3xl relative border-t-4 border-blue-600">
-            <button onclick="closeForm()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-3xl font-bold leading-none">&times;</button>
-            <h3 id="formular-titel" class="text-3xl font-bold mb-6 text-center text-white">Anmeldung</h3>
-            <form id="turnier-form" name="turnier_anmeldung" method="POST" data-netlify="true">
-                <input type="text" name="honeypot" style="display:none">
-                <input type="hidden" id="gewaehltes_turnier" name="gewaehltes_turnier">
-                
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-300 mb-1">Fidenummer *</label>
-                    <input type="text" id="fidenummer-input" name="fidenummer" required class="w-full p-3 bg-gray-800 border border-gray-700 rounded text-white focus:border-blue-500 transition-colors">
-                    
-                    <!-- Neue Checkbox für Fidenummer -->
-                    <div class="mt-3 flex items-center">
-                        <input type="checkbox" id="no-fide" onchange="toggleFide(this)" class="w-4 h-4 text-blue-600 rounded bg-gray-800 border-gray-600 cursor-pointer">
-                        <label for="no-fide" class="ml-2 text-sm text-gray-300 cursor-pointer hover:text-white transition">Ich habe (noch) keine Fidenummer</label>
-                    </div>
-                </div>
-                
-                <div class="grid md:grid-cols-2 gap-5 mb-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-300 mb-1">Vorname *</label>
-                        <input type="text" name="vorname" required class="w-full p-3 bg-gray-800 border border-gray-700 rounded text-white focus:border-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-300 mb-1">Name *</label>
-                        <input type="text" name="nachname" required class="w-full p-3 bg-gray-800 border border-gray-700 rounded text-white focus:border-blue-500">
-                    </div>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-5 mb-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-300 mb-1">E-Mail Adresse *</label>
-                        <input type="email" name="email" required class="w-full p-3 bg-gray-800 border border-gray-700 rounded text-white focus:border-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-300 mb-1">Telefon (optional)</label>
-                        <input type="tel" name="telefon" class="w-full p-3 bg-gray-800 border border-gray-700 rounded text-white focus:border-blue-500">
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-center mt-6">
-                    <button id="submit-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-10 rounded-lg shadow-md transition duration-300 transform hover:scale-105" type="submit">
-                        Verbindlich anmelden
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
 </body>
 </html>
