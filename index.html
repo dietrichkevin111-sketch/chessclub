@@ -106,8 +106,8 @@
             <!-- GROSSES TITELBILD (Turnierraum: 100% Bild-Deckkraft + 60% Overlay) -->
             <section class="border border-gray-200 bg-gray-900 overflow-hidden relative">
                 <div class="relative min-h-[440px] md:min-h-[480px] flex flex-col justify-between overflow-hidden">
-                    <img src="Titelbild.jpg" alt="Titelbild Turnierraum Restaurant Weisses Kreuz" class="absolute inset-0 w-full h-full object-cover titelbild-zoom opacity-100">
-                    <div class="absolute inset-0 bg-gradient-to-b from-gray-900/60 via-blue-950/60 to-gray-900/60"></div>
+                    <img id="hero-bg-image" src="Titelbild.jpg" alt="Titelbild Turnierraum Restaurant Weisses Kreuz" class="absolute inset-0 w-full h-full object-cover titelbild-zoom opacity-100">
+                    <div id="hero-overlay" class="absolute inset-0 bg-gradient-to-b from-gray-900/60 via-blue-950/60 to-gray-900/60"></div>
 
                     <!-- Logo Schwarz-Weiss oben rechts -->
                     <div class="relative z-10 p-6 md:p-8 flex justify-end">
@@ -116,32 +116,34 @@
 
                     <!-- Grosse Hauptüberschrift + Wechselnde Infos -->
                     <div class="relative z-10 px-12 md:px-20 pb-8 text-center flex flex-col items-center">
-                        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight max-w-3xl mb-6 drop-shadow">
-                            Willkommen beim Schachclub Lyss-Seeland
-                        </h1>
-                        
-                        <div class="w-16 h-0.5 bg-[#D4AF37] mb-6"></div>
+                        <div id="hero-text-wrapper" class="flex flex-col items-center">
+                            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight max-w-3xl mb-6 drop-shadow">
+                                Willkommen beim Schachclub Lyss-Seeland
+                            </h1>
+                            
+                            <div class="w-16 h-0.5 bg-[#D4AF37] mb-6"></div>
 
-                        <!-- Wechselnde Infos (Slider) -->
-                        <div class="max-w-xl mx-auto min-h-[145px] flex flex-col items-center justify-center">
-                            <span id="hero-slide-kicker" class="text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-1.5 drop-shadow">
-                                UNSER SPIELLOKAL
-                            </span>
-                            <h2 id="hero-slide-title" class="text-xl md:text-2xl font-bold text-white mb-2 drop-shadow">
-                                Restaurant Weisses Kreuz &amp; Schulhaus Kirchenfeld Lyss
-                            </h2>
-                            <p id="hero-slide-text" class="text-gray-100 text-sm md:text-base mb-6 drop-shadow">
-                                Schauen Sie an unserem Abend vorbei und spielen Sie eine Partie mit uns!
-                            </p>
+                            <!-- Wechselnde Infos (Slider) -->
+                            <div class="max-w-xl mx-auto min-h-[145px] flex flex-col items-center justify-center">
+                                <span id="hero-slide-kicker" class="text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-1.5 drop-shadow">
+                                    UNSER SPIELLOKAL
+                                </span>
+                                <h2 id="hero-slide-title" class="text-xl md:text-2xl font-bold text-white mb-2 drop-shadow">
+                                    Restaurant Weisses Kreuz &amp; Schulhaus Kirchenfeld Lyss
+                                </h2>
+                                <p id="hero-slide-text" class="text-gray-100 text-sm md:text-base mb-6 drop-shadow">
+                                    Schauen Sie an unserem Abend vorbei und spielen Sie eine Partie mit uns!
+                                </p>
 
-                            <!-- Dual Buttons -->
-                            <div class="flex flex-wrap items-center justify-center gap-3">
-                                <button id="hero-primary-btn" onclick="showTab('training')" class="bg-[#D4AF37] hover:bg-[#E6C200] text-gray-900 font-bold text-xs uppercase tracking-wider px-6 py-3 transition">
-                                    Trainingszeiten
-                                </button>
-                                <button id="hero-secondary-btn" onclick="showTab('turnier')" class="bg-transparent hover:bg-white/10 text-white font-bold text-xs uppercase tracking-wider px-6 py-3 border border-white transition">
-                                    Mehr erfahren
-                                </button>
+                                <!-- Dual Buttons -->
+                                <div class="flex flex-wrap items-center justify-center gap-3">
+                                    <button id="hero-primary-btn" onclick="showTab('training')" class="bg-[#D4AF37] hover:bg-[#E6C200] text-gray-900 font-bold text-xs uppercase tracking-wider px-6 py-3 transition">
+                                        Trainingszeiten
+                                    </button>
+                                    <button id="hero-secondary-btn" onclick="showTab('turnier')" class="bg-transparent hover:bg-white/10 text-white font-bold text-xs uppercase tracking-wider px-6 py-3 border border-white transition">
+                                        Mehr erfahren
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
@@ -150,6 +152,7 @@
                             <button onclick="setHeroSlide(0)" id="hero-dot-0" aria-label="Info 1" class="w-6 h-1.5 bg-[#D4AF37] transition-all"></button>
                             <button onclick="setHeroSlide(1)" id="hero-dot-1" aria-label="Info 2" class="w-2 h-1.5 bg-white/50 transition-all"></button>
                             <button onclick="setHeroSlide(2)" id="hero-dot-2" aria-label="Info 3" class="w-2 h-1.5 bg-white/50 transition-all"></button>
+                            <button onclick="setHeroSlide(3)" id="hero-dot-3" aria-label="Info 4" class="w-2 h-1.5 bg-white/50 transition-all"></button>
                         </div>
                     </div>
 
@@ -213,8 +216,8 @@
                             Turnierordner öffnen
                         </a>
                     </div>
-                    <div class="mt-2 bg-gray-800 border border-gray-700 p-2.5">
-                        <p class="text-xs text-gray-200 text-center leading-tight">Mit Klick auf „Turnierordner öffnen“ stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-gray-300">Datenschutzerklärung</a>.</p>
+                    <div class="mt-2 bg-neutral-700 border border-neutral-600 p-2.5">
+                        <p class="text-xs text-neutral-100 text-center leading-tight">Mit Klick auf „Turnierordner öffnen“ stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-neutral-300">Datenschutzerklärung</a>.</p>
                     </div>
                 </div>
             </section>
@@ -357,8 +360,8 @@
                         <a href="https://drive.google.com/drive/folders/1MMwjS83e9pg9-fiJ4-nXJL6qcZHBRLVc" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-[18px] px-4 transition duration-300">
                             Ordner öffnen
                         </a>
-                        <div class="mt-2 bg-gray-800 border border-gray-700 p-2.5">
-                            <p class="text-xs text-gray-200 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-gray-300">Datenschutzerklärung</a>.</p>
+                        <div class="mt-2 bg-neutral-700 border border-neutral-600 p-2.5">
+                            <p class="text-xs text-neutral-100 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-neutral-300">Datenschutzerklärung</a>.</p>
                         </div>
                     </div>
                 </div>
@@ -370,8 +373,8 @@
                         <a href="https://drive.google.com/drive/folders/1CJ-7QXTZpBG08_QpRu-VZR4SHV9qwxBN" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-[18px] px-4 transition duration-300">
                             Ordner öffnen
                         </a>
-                        <div class="mt-2 bg-gray-800 border border-gray-700 p-2.5">
-                            <p class="text-xs text-gray-200 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-gray-300">Datenschutzerklärung</a>.</p>
+                        <div class="mt-2 bg-neutral-700 border border-neutral-600 p-2.5">
+                            <p class="text-xs text-neutral-100 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-neutral-300">Datenschutzerklärung</a>.</p>
                         </div>
                     </div>
                 </div>
@@ -383,8 +386,8 @@
                         <a href="https://drive.google.com/drive/folders/1sXQc0XIF3dTtswj7_m0VCjqaXgUWOxfv" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-[18px] px-4 transition duration-300">
                             Ordner öffnen
                         </a>
-                        <div class="mt-2 bg-gray-800 border border-gray-700 p-2.5">
-                            <p class="text-xs text-gray-200 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-gray-300">Datenschutzerklärung</a>.</p>
+                        <div class="mt-2 bg-neutral-700 border border-neutral-600 p-2.5">
+                            <p class="text-xs text-neutral-100 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-neutral-300">Datenschutzerklärung</a>.</p>
                         </div>
                     </div>
                 </div>
@@ -431,8 +434,8 @@
                         Turnierordner öffnen
                     </a>
                 </div>
-                <div class="mt-2 bg-gray-800 border border-gray-700 p-2.5">
-                    <p class="text-xs text-gray-200 text-center leading-tight">Mit Klick auf „Turnierordner öffnen“ stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-gray-300">Datenschutzerklärung</a>.</p>
+                <div class="mt-2 bg-neutral-700 border border-neutral-600 p-2.5">
+                    <p class="text-xs text-neutral-100 text-center leading-tight">Mit Klick auf „Turnierordner öffnen“ stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-neutral-300">Datenschutzerklärung</a>.</p>
                 </div>
             </div>
 
@@ -443,8 +446,8 @@
                     <a id="ordner-link" href="#" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold py-[18px] px-4 transition duration-300">
                         Ordner öffnen
                     </a>
-                    <div class="mt-2 bg-gray-800 border border-gray-700 p-2.5">
-                        <p class="text-xs text-gray-200 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-gray-300">Datenschutzerklärung</a>.</p>
+                    <div class="mt-2 bg-neutral-700 border border-neutral-600 p-2.5">
+                        <p class="text-xs text-neutral-100 text-center leading-tight">Mit Klick auf diesen Button stimmen Sie der Datenübertragung an Google Drive zu. Details finden Sie in unserer <a href="#" onclick="showTab('links'); return false;" class="underline text-white hover:text-neutral-300">Datenschutzerklärung</a>.</p>
                     </div>
                 </div>
             </div>
@@ -559,6 +562,8 @@
         // Wechselnde Infos auf dem Titelbild
         const heroSlides = [
             {
+                image: 'Titelbild.jpg',
+                imageOnly: false,
                 kicker: 'UNSER SPIELLOKAL',
                 title: 'Restaurant Weisses Kreuz & Schulhaus Kirchenfeld Lyss',
                 text: 'Schauen Sie an unserem Abend vorbei und spielen Sie eine Partie mit uns!',
@@ -568,6 +573,12 @@
                 secondaryTab: 'links'
             },
             {
+                image: 'Info-Werbung.jpg',
+                imageOnly: true
+            },
+            {
+                image: 'Blauer-Hintergrund',
+                imageOnly: false,
                 kicker: 'DONNERSTAGSTRAINING',
                 title: 'Jugend (18:15) & Erwachsene (20:00)',
                 text: 'Wöchentliches Training im Schulhaus Kirchenfeld (Jugend) und im Weissen Kreuz (Erwachsene).',
@@ -577,6 +588,8 @@
                 secondaryTab: 'dokumente'
             },
             {
+                image: 'Blauer-Hintergrund',
+                imageOnly: false,
                 kicker: 'TURNIERE 2026',
                 title: 'Lysser Open & Lysser Jugend GP',
                 text: 'Alle Informationen, Ausschreibungen und Resultate zu unseren Jahresturnieren.',
@@ -590,16 +603,44 @@
 
         function renderHeroSlide() {
             const slide = heroSlides[currentHeroSlide];
-            document.getElementById('hero-slide-kicker').innerText = slide.kicker;
-            document.getElementById('hero-slide-title').innerText = slide.title;
-            document.getElementById('hero-slide-text').innerText = slide.text;
+            const bgImg = document.getElementById('hero-bg-image');
+            const overlay = document.getElementById('hero-overlay');
+            const textWrapper = document.getElementById('hero-text-wrapper');
 
-            const pBtn = document.getElementById('hero-primary-btn');
-            const sBtn = document.getElementById('hero-secondary-btn');
-            pBtn.innerText = slide.primaryText;
-            pBtn.setAttribute('onclick', `showTab('${slide.primaryTab}')`);
-            sBtn.innerText = slide.secondaryText;
-            sBtn.setAttribute('onclick', `showTab('${slide.secondaryTab}')`);
+            if (bgImg) {
+                if (slide.image && slide.image !== 'Blauer-Hintergrund') {
+                    bgImg.src = slide.image;
+                    bgImg.classList.remove('hidden');
+                } else {
+                    bgImg.removeAttribute('src');
+                    bgImg.classList.add('hidden');
+                }
+
+                if (slide.imageOnly) {
+                    bgImg.classList.remove('titelbild-zoom');
+                } else {
+                    bgImg.classList.add('titelbild-zoom');
+                }
+            }
+
+            if (slide.imageOnly) {
+                if (overlay) overlay.classList.add('hidden');
+                if (textWrapper) textWrapper.classList.add('hidden');
+            } else {
+                if (overlay) overlay.classList.remove('hidden');
+                if (textWrapper) textWrapper.classList.remove('hidden');
+
+                document.getElementById('hero-slide-kicker').innerText = slide.kicker;
+                document.getElementById('hero-slide-title').innerText = slide.title;
+                document.getElementById('hero-slide-text').innerText = slide.text;
+
+                const pBtn = document.getElementById('hero-primary-btn');
+                const sBtn = document.getElementById('hero-secondary-btn');
+                pBtn.innerText = slide.primaryText;
+                pBtn.setAttribute('onclick', `showTab('${slide.primaryTab}')`);
+                sBtn.innerText = slide.secondaryText;
+                sBtn.setAttribute('onclick', `showTab('${slide.secondaryTab}')`);
+            }
 
             for (let i = 0; i < heroSlides.length; i++) {
                 const dot = document.getElementById('hero-dot-' + i);
