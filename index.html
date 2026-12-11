@@ -93,54 +93,57 @@
 
     <!-- Sticky Breadcrumb-Leiste unter Menü -->
     <div class="sub-nav">
-        <div class="max-w-5xl w-full mx-auto px-6 md:px-8 flex items-center justify-between">
+        <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 md:px-8 flex items-center justify-between">
             <span id="page-title" class="text-xs font-bold text-gray-500 uppercase tracking-widest">Home</span>
             <span class="text-xs text-gray-500 hidden sm:inline">Donnerstags ab 18:15 Uhr Jugend &bull; ab 20:00 Uhr Erwachsene</span>
         </div>
     </div>
 
-    <main class="max-w-5xl w-full mx-auto p-6 md:p-10 flex-1">
+    <main class="max-w-5xl w-full mx-auto p-3 sm:p-6 md:p-10 flex-1">
         <!-- TAB 1: HOME -->
-        <div id="home" class="content-section active space-y-12">
+        <div id="home" class="content-section active space-y-8 sm:space-y-10 md:space-y-12">
             
             <!-- GROSSES TITELBILD (Turnierraum: 100% Bild-Deckkraft + 60% Overlay) -->
-            <section class="border border-gray-200 bg-gray-900 overflow-hidden relative">
-                <div class="relative min-h-[440px] md:min-h-[480px] flex flex-col justify-between overflow-hidden">
+            <section id="hero-section" role="region" aria-roledescription="carousel" aria-label="Vereinsinformationen" class="border border-gray-200 bg-gray-900 overflow-hidden relative transition-colors duration-300">
+                <div class="relative min-h-[290px] sm:min-h-[400px] md:min-h-[480px] flex flex-col justify-between overflow-hidden">
                     <img id="hero-bg-image" src="Titelbild.jpg" alt="Titelbild Turnierraum Restaurant Weisses Kreuz" class="absolute inset-0 w-full h-full object-cover titelbild-zoom opacity-100">
                     <div id="hero-overlay" class="absolute inset-0 bg-gradient-to-b from-gray-900/60 via-blue-950/60 to-gray-900/60"></div>
 
                     <!-- Logo Schwarz-Weiss oben rechts -->
-                    <div class="relative z-10 p-6 md:p-8 flex justify-end">
-                        <img src="C Hintergrund Weiss - schwarz-weiss.png" alt="Logo Schwarz-Weiss" class="w-20 md:w-24 h-auto object-contain bg-white">
+                    <div class="relative z-10 p-3 sm:p-6 md:p-8 flex items-start justify-between">
+                        <div id="hero-slide-number" aria-label="Folie 1 von 4" class="w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 flex items-center justify-center border-2 border-[#D4AF37] text-[#D4AF37] font-extrabold text-base sm:text-xl md:text-2xl select-none">
+                            1
+                        </div>
+                        <img src="C Hintergrund Weiss - schwarz-weiss.png" alt="Logo Schwarz-Weiss" class="w-12 sm:w-16 md:w-24 h-auto object-contain bg-white">
                     </div>
 
                     <!-- Grosse Hauptüberschrift + Wechselnde Infos -->
-                    <div class="relative z-10 px-12 md:px-20 pb-8 text-center flex flex-col items-center">
-                        <div id="hero-text-wrapper" class="flex flex-col items-center">
-                            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight max-w-3xl mb-6 drop-shadow">
+                    <div class="relative z-10 px-3 sm:px-10 md:px-20 pb-3 sm:pb-6 md:pb-8 text-center flex flex-col items-center flex-1 justify-center">
+                        <div id="hero-text-wrapper" aria-live="polite" class="flex flex-col items-center w-full">
+                            <h1 id="hero-main-heading" class="text-xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight max-w-3xl mb-2 sm:mb-5 md:mb-6 drop-shadow">
                                 Willkommen beim Schachclub Lyss-Seeland
                             </h1>
                             
-                            <div class="w-16 h-0.5 bg-[#D4AF37] mb-6"></div>
+                            <div id="hero-divider" class="w-14 sm:w-16 h-0.5 bg-[#D4AF37] mb-2 sm:mb-5 md:mb-6"></div>
 
                             <!-- Wechselnde Infos (Slider) -->
-                            <div class="max-w-xl mx-auto min-h-[145px] flex flex-col items-center justify-center">
-                                <span id="hero-slide-kicker" class="text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-1.5 drop-shadow">
+                            <div class="max-w-2xl mx-auto min-h-[96px] sm:min-h-[140px] flex flex-col items-center justify-center">
+                                <span id="hero-slide-kicker" class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-1 sm:mb-1.5 drop-shadow">
                                     UNSER SPIELLOKAL
                                 </span>
-                                <h2 id="hero-slide-title" class="text-xl md:text-2xl font-bold text-white mb-2 drop-shadow">
+                                <h2 id="hero-slide-title" class="text-base sm:text-xl md:text-2xl font-bold text-white mb-1.5 sm:mb-2 drop-shadow">
                                     Restaurant Weisses Kreuz &amp; Schulhaus Kirchenfeld Lyss
                                 </h2>
-                                <p id="hero-slide-text" class="text-gray-100 text-sm md:text-base mb-6 drop-shadow">
+                                <p id="hero-slide-text" class="text-gray-100 text-xs sm:text-base mb-3 sm:mb-6 drop-shadow leading-relaxed">
                                     Schauen Sie an unserem Abend vorbei und spielen Sie eine Partie mit uns!
                                 </p>
 
                                 <!-- Dual Buttons -->
-                                <div class="flex flex-wrap items-center justify-center gap-3">
-                                    <button id="hero-primary-btn" onclick="showTab('training')" class="bg-[#D4AF37] hover:bg-[#E6C200] text-gray-900 font-bold text-xs uppercase tracking-wider px-6 py-3 transition">
+                                <div id="hero-buttons-wrapper" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                                    <button id="hero-primary-btn" onclick="showTab('training')" class="bg-[#D4AF37] hover:bg-[#E6C200] text-gray-900 font-bold text-[11px] sm:text-xs uppercase tracking-wider px-4 sm:px-6 py-2.5 sm:py-3 min-h-[44px] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
                                         Trainingszeiten
                                     </button>
-                                    <button id="hero-secondary-btn" onclick="showTab('turnier')" class="bg-transparent hover:bg-white/10 text-white font-bold text-xs uppercase tracking-wider px-6 py-3 border border-white transition">
+                                    <button id="hero-secondary-btn" onclick="showTab('turnier')" class="bg-transparent hover:bg-white/10 text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider px-4 sm:px-6 py-2.5 sm:py-3 min-h-[44px] border border-white transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">
                                         Mehr erfahren
                                     </button>
                                 </div>
@@ -148,38 +151,39 @@
                         </div>
 
                         <!-- Slider-Punkte unten -->
-                        <div class="mt-6 flex items-center justify-center gap-2">
-                            <button onclick="setHeroSlide(0)" id="hero-dot-0" aria-label="Info 1" class="w-6 h-1.5 bg-[#D4AF37] transition-all"></button>
-                            <button onclick="setHeroSlide(1)" id="hero-dot-1" aria-label="Info 2" class="w-2 h-1.5 bg-white/50 transition-all"></button>
-                            <button onclick="setHeroSlide(2)" id="hero-dot-2" aria-label="Info 3" class="w-2 h-1.5 bg-white/50 transition-all"></button>
-                            <button onclick="setHeroSlide(3)" id="hero-dot-3" aria-label="Info 4" class="w-2 h-1.5 bg-white/50 transition-all"></button>
+                        <div class="mt-3 sm:mt-6 flex items-center justify-center gap-4 md:gap-2 w-full">
+                            <!-- Slider-Pfeile Links & Rechts -->
+                            <button onclick="changeHeroSlide(-1)" aria-label="Vorherige Info" class="md:absolute md:left-5 md:top-1/2 md:-translate-y-1/2 z-20 w-11 h-11 md:w-10 md:h-10 bg-white/95 hover:bg-white text-gray-900 border border-gray-300 font-bold flex items-center justify-center transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">
+                                &#10094;
+                            </button>
+                            <div class="flex items-center justify-center gap-2.5 md:gap-2" role="tablist" aria-label="Folienauswahl">
+                                <button onclick="setHeroSlide(0)" id="hero-dot-0" role="tab" aria-selected="true" aria-label="Info 1" class="w-6 h-2.5 md:h-1.5 bg-[#D4AF37] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"></button>
+                                <button onclick="setHeroSlide(1)" id="hero-dot-1" role="tab" aria-selected="false" aria-label="Info 2" class="w-2.5 md:w-2 h-2.5 md:h-1.5 bg-white/50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"></button>
+                                <button onclick="setHeroSlide(2)" id="hero-dot-2" role="tab" aria-selected="false" aria-label="Info 3" class="w-2.5 md:w-2 h-2.5 md:h-1.5 bg-white/50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"></button>
+                                <button onclick="setHeroSlide(3)" id="hero-dot-3" role="tab" aria-selected="false" aria-label="Info 4" class="w-2.5 md:w-2 h-2.5 md:h-1.5 bg-white/50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"></button>
+                            </div>
+                            <button onclick="changeHeroSlide(1)" aria-label="Nächste Info" class="md:absolute md:right-5 md:top-1/2 md:-translate-y-1/2 z-20 w-11 h-11 md:w-10 md:h-10 bg-white/95 hover:bg-white text-gray-900 border border-gray-300 font-bold flex items-center justify-center transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">
+                                &#10095;
+                            </button>
                         </div>
                     </div>
-
-                    <!-- Slider-Pfeile Links & Rechts -->
-                    <button onclick="changeHeroSlide(-1)" aria-label="Vorherige Info" class="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-white/90 hover:bg-white text-gray-900 font-bold flex items-center justify-center transition">
-                        &#10094;
-                    </button>
-                    <button onclick="changeHeroSlide(1)" aria-label="Nächste Info" class="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-white/90 hover:bg-white text-gray-900 font-bold flex items-center justify-center transition">
-                        &#10095;
-                    </button>
                 </div>
 
                 <!-- Untere 4-Punkte-Highlight-Leiste -->
-                <div class="bg-blue-950 text-white border-t border-blue-900 grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-blue-900 text-xs font-semibold">
-                    <div onclick="showTab('turnier')" class="p-3.5 flex items-center justify-center gap-2 cursor-pointer hover:bg-blue-900 transition">
+                <div class="bg-blue-950 text-white border-t border-blue-900 grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-blue-900 text-[11px] sm:text-xs font-semibold">
+                    <div onclick="showTab('turnier')" class="p-2.5 sm:p-3.5 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer hover:bg-blue-900 transition">
                         <span class="text-[#D4AF37]">&#9632;</span>
                         <span>Turniere 2026</span>
                     </div>
-                    <div onclick="showTab('training')" class="p-3.5 flex items-center justify-center gap-2 cursor-pointer hover:bg-blue-900 transition">
+                    <div onclick="showTab('training')" class="p-2.5 sm:p-3.5 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer hover:bg-blue-900 transition">
                         <span class="text-[#D4AF37]">&#9632;</span>
                         <span>Donnerstag 20:00 Uhr</span>
                     </div>
-                    <div onclick="showTab('training')" class="p-3.5 flex items-center justify-center gap-2 cursor-pointer hover:bg-blue-900 transition">
+                    <div onclick="showTab('training')" class="p-2.5 sm:p-3.5 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer hover:bg-blue-900 transition">
                         <span class="text-[#D4AF37]">&#9632;</span>
                         <span>Jugendtraining 18:15 Uhr</span>
                     </div>
-                    <div onclick="showTab('training')" class="p-3.5 flex items-center justify-center gap-2 cursor-pointer hover:bg-blue-900 transition">
+                    <div onclick="showTab('training')" class="p-2.5 sm:p-3.5 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer hover:bg-blue-900 transition">
                         <span class="text-[#D4AF37]">&#9632;</span>
                         <span>Weisses Kreuz Lyss</span>
                     </div>
@@ -396,7 +400,7 @@
 
             <!--Info-Banner unten + Wortlinks -->
             <div class="bg-blue-50 border-l-4 border-blue-600 p-4">
-                <p class="text-blue-800 text-sm"><strong>Um sich für ein <a href="#" onclick="showTab('turnier'); return false;" class="underline hover:text-blue-950">Turnier</a> anzumelden, gehen Sie auf unserer Internetseite auf den Reiter <a href="#" onclick="showTab('turnier'); return false;" class="underline hover:text-blue-950">Turniere</a> und füllen Sie das Anmeldeformular aus.</strong><br>Über die obenstehenden Links gelangen Sie direkt zu unseren öffentlichen Ordnern auf Google Drive, wo Sie alle Dokumente ansehen und herunterladen können.</p>
+                <p class="text-blue-800 text-sm"><strong>Um sich für ein <a href="#" onclick="showTab('turnier'); return false;" class="underline hover:text-blue-950">Turnier</a> anzumelden, gehen Sie auf unserer Internetseite auf den Reiter <a href="#" onclick="showTab('turnier'); return false;" class="underline hover:text-blue-950">Turniere</a> und füllen Sie das Anmeldeformular aus.</strong><br><span class="text-black">Über die obenstehenden Ordner gelangen Sie direkt zu unseren öffentlichen Ordnern auf Google Drive, wo Sie alle Dokumente ansehen und herunterladen können.</span></p>
             </div>
         </div>
 
@@ -488,13 +492,13 @@
         </div>
     </main>
 
-    <!-- Call-to-Scroll Hinweis (erscheint nach 2 Sekunden bei längeren Abschnitten) -->
+    <!-- Call-to-Scroll (erscheint nach 2 Sekunden bei längeren Abschnitten) -->
     <button id="scroll-hint" onclick="scrollDownSmooth()" aria-label="Weiter nach unten scrollen" class="hidden fixed bottom-6 left-1/2 z-40 scroll-hint-anim bg-[#1e3a8a] hover:bg-blue-950 text-white border border-[#D4AF37] px-4 py-2 text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-md transition">
         <span>Weiter nach unten</span>
         <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
     </button>
 
-    <!-- Quick-Info-Footer am Seitenende -->
+    <!-- Info-Footer am Seitenende -->
     <footer class="bg-gray-900 text-gray-300 border-t border-gray-800 mt-12">
         <div class="max-w-5xl mx-auto px-6 md:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
             <div class="text-center md:text-left">
@@ -563,7 +567,7 @@
         const heroSlides = [
             {
                 image: 'Titelbild.jpg',
-                imageOnly: false,
+                whiteTheme: false,
                 kicker: 'UNSER SPIELLOKAL',
                 title: 'Restaurant Weisses Kreuz & Schulhaus Kirchenfeld Lyss',
                 text: 'Schauen Sie an unserem Abend vorbei und spielen Sie eine Partie mit uns!',
@@ -573,12 +577,13 @@
                 secondaryTab: 'links'
             },
             {
-                image: 'Info-Werbung.jpg',
-                imageOnly: true
+                image: 'Weisser-Hintergrund',
+                whiteTheme: true,
+                text: 'Das Lysser Open 2026 ist beendet. Mit einem Blitzturnier und über 30 Teilnehmern, die der Schachclub Lyss-Seeland motivieren konnte, geht die 17. Ausführung zu Ende. Der Lysser Schachclub bedankt sich für eine tolle Zeit.'
             },
             {
                 image: 'Blauer-Hintergrund',
-                imageOnly: false,
+                whiteTheme: false,
                 kicker: 'DONNERSTAGSTRAINING',
                 title: 'Jugend (18:15) & Erwachsene (20:00)',
                 text: 'Wöchentliches Training im Schulhaus Kirchenfeld (Jugend) und im Weissen Kreuz (Erwachsene).',
@@ -589,7 +594,7 @@
             },
             {
                 image: 'Blauer-Hintergrund',
-                imageOnly: false,
+                whiteTheme: false,
                 kicker: 'TURNIERE 2026',
                 title: 'Lysser Open & Lysser Jugend GP',
                 text: 'Alle Informationen, Ausschreibungen und Resultate zu unseren Jahresturnieren.',
@@ -603,36 +608,68 @@
 
         function renderHeroSlide() {
             const slide = heroSlides[currentHeroSlide];
+            const section = document.getElementById('hero-section');
             const bgImg = document.getElementById('hero-bg-image');
             const overlay = document.getElementById('hero-overlay');
-            const textWrapper = document.getElementById('hero-text-wrapper');
+            const slideNumber = document.getElementById('hero-slide-number');
+            const mainHeading = document.getElementById('hero-main-heading');
+            const kickerEl = document.getElementById('hero-slide-kicker');
+            const titleEl = document.getElementById('hero-slide-title');
+            const textEl = document.getElementById('hero-slide-text');
+            const buttonsWrapper = document.getElementById('hero-buttons-wrapper');
+
+            if (slideNumber) {
+                slideNumber.innerText = currentHeroSlide + 1;
+                slideNumber.setAttribute('aria-label', 'Folie ' + (currentHeroSlide + 1) + ' von ' + heroSlides.length);
+            }
 
             if (bgImg) {
-                if (slide.image && slide.image !== 'Blauer-Hintergrund') {
+                if (slide.image && slide.image !== 'Blauer-Hintergrund' && slide.image !== 'Weisser-Hintergrund') {
                     bgImg.src = slide.image;
                     bgImg.classList.remove('hidden');
+                    bgImg.classList.add('titelbild-zoom');
                 } else {
                     bgImg.removeAttribute('src');
                     bgImg.classList.add('hidden');
-                }
-
-                if (slide.imageOnly) {
                     bgImg.classList.remove('titelbild-zoom');
-                } else {
-                    bgImg.classList.add('titelbild-zoom');
                 }
             }
 
-            if (slide.imageOnly) {
+            if (slide.whiteTheme) {
+                if (section) {
+                    section.classList.remove('bg-gray-900');
+                    section.classList.add('bg-white');
+                }
                 if (overlay) overlay.classList.add('hidden');
-                if (textWrapper) textWrapper.classList.add('hidden');
-            } else {
-                if (overlay) overlay.classList.remove('hidden');
-                if (textWrapper) textWrapper.classList.remove('hidden');
+                if (mainHeading) mainHeading.classList.add('hidden');
+                if (kickerEl) kickerEl.classList.add('hidden');
+                if (titleEl) titleEl.classList.add('hidden');
+                if (buttonsWrapper) buttonsWrapper.classList.add('hidden');
 
-                document.getElementById('hero-slide-kicker').innerText = slide.kicker;
-                document.getElementById('hero-slide-title').innerText = slide.title;
-                document.getElementById('hero-slide-text').innerText = slide.text;
+                if (textEl) {
+                    textEl.innerText = slide.text;
+                    textEl.className = 'text-gray-900 text-sm sm:text-lg md:text-xl font-medium leading-relaxed max-w-2xl px-1 sm:px-4 mb-2';
+                }
+            } else {
+                if (section) {
+                    section.classList.remove('bg-white');
+                    section.classList.add('bg-gray-900');
+                }
+                if (overlay) overlay.classList.remove('hidden');
+                if (mainHeading) mainHeading.classList.remove('hidden');
+                if (kickerEl) {
+                    kickerEl.classList.remove('hidden');
+                    kickerEl.innerText = slide.kicker;
+                }
+                if (titleEl) {
+                    titleEl.classList.remove('hidden');
+                    titleEl.innerText = slide.title;
+                }
+                if (textEl) {
+                    textEl.innerText = slide.text;
+                    textEl.className = 'text-gray-100 text-xs sm:text-base mb-3 sm:mb-6 drop-shadow leading-relaxed';
+                }
+                if (buttonsWrapper) buttonsWrapper.classList.remove('hidden');
 
                 const pBtn = document.getElementById('hero-primary-btn');
                 const sBtn = document.getElementById('hero-secondary-btn');
@@ -642,29 +679,43 @@
                 sBtn.setAttribute('onclick', `showTab('${slide.secondaryTab}')`);
             }
 
+            const inactiveDotColor = slide.whiteTheme ? 'bg-gray-300' : 'bg-white/50';
             for (let i = 0; i < heroSlides.length; i++) {
                 const dot = document.getElementById('hero-dot-' + i);
                 if (i === currentHeroSlide) {
-                    dot.className = 'w-6 h-1.5 bg-[#D4AF37] transition-all';
+                    dot.className = 'w-6 h-2.5 md:h-1.5 bg-[#D4AF37] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]';
+                    dot.setAttribute('aria-selected', 'true');
                 } else {
-                    dot.className = 'w-2 h-1.5 bg-white/50 transition-all';
+                    dot.className = 'w-2.5 md:w-2 h-2.5 md:h-1.5 ' + inactiveDotColor + ' transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]';
+                    dot.setAttribute('aria-selected', 'false');
                 }
             }
+        }
+
+        let heroAutoTimer = setInterval(function() {
+            currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
+            renderHeroSlide();
+        }, 8000);
+
+        function resetHeroAutoTimer() {
+            clearInterval(heroAutoTimer);
+            heroAutoTimer = setInterval(function() {
+                currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
+                renderHeroSlide();
+            }, 8000);
         }
 
         function changeHeroSlide(dir) {
             currentHeroSlide = (currentHeroSlide + dir + heroSlides.length) % heroSlides.length;
             renderHeroSlide();
+            resetHeroAutoTimer();
         }
 
         function setHeroSlide(index) {
             currentHeroSlide = index;
             renderHeroSlide();
+            resetHeroAutoTimer();
         }
-
-        setInterval(function() {
-            changeHeroSlide(1);
-        }, 6000);
 
         // Call-to-Scroll 
         let scrollHintTimer = null;
